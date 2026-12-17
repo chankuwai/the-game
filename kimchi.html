@@ -154,7 +154,7 @@ function buildLevels(){const out=[];
   L.put(12,6,'?P?').e('ashi',18).e('oni',34).e('ninja',40).put(54,6,'H H H').e('ashi',58).e('ashi',62).e('lantern',68,5).put(84,6,'?P?').e('oni',90).e('ninja',98).e('ashi',102);
   L.stairs(116,3).ground(119,126,7,'H');
   // ボスの 間：溶岩の 上の 橋
-  L.ground(126,160,10,'L');for(let x=126;x<156;x++)L.rows[9][x]='=';L.ground(156,170,7,'H');L.e('boss',148,6);L.princess=[163,6];L.arena=[126,156];
+  L.ground(126,160,10,'L');for(let x=126;x<156;x++)L.rows[9][x]='=';L.ground(156,170,7,'H');L.e('boss',148,6);L.princess=[163,6];L.arena=[126,156];L.col(156,2,6,'D');
   out.push(L);}
  return out;}
 const LEVELS=buildLevels();
@@ -167,7 +167,7 @@ function loadStage(i){G.stage=i;const src=LEVELS[i];LV={...src,rows:src.rows.map
  ENEMIES=src.ene.map(([t,x,y])=>mkEnemy(t,x*16,y*16));ITEMS=[];SHOTS=[];FX=[];POPS=[];cam=0;LV.time=300;LV.bossDown=false;}
 function mkEnemy(t,x,y){const e={t,x,y,vx:-30,vy:0,w:14,h:14,alive:true,dead:0,hp:1,timer:rnd(1,2.5),dir:-1,active:false};
  if(t==='ninja'){e.w=12;e.h=12;e.vx=-40;}if(t==='lantern'){e.w=12;e.h=12;e.vx=-22;e.y0=y;}if(t==='oni'){e.vx=-26;}
- if(t==='boss'){e.w=34;e.h=40;e.hp=8;e.vx=-40;e.y=y-26;}return e;}
+ if(t==='boss'){e.w=34;e.h=40;e.hp=12;e.vx=-40;e.y=y-26;}return e;}
 /* ---------------- 当たり ---------------- */
 const tAt=(x,y)=>{const tx=Math.floor(x/16),ty=Math.floor(y/16);if(tx<0||tx>=LV.w)return '#';if(ty<0)return '.';if(ty>=ROWS)return '.';return LV.rows[ty][tx];};
 const solid=(x,y)=>SOLID.has(tAt(x,y));
@@ -224,7 +224,7 @@ const rectHit=(x,y,w,h,e)=>x<e.x+e.w&&x+w>e.x&&y<e.y+e.h&&y+h>e.y;
 function killEnemy(e,how){if(!e.alive)return;e.alive=false;e.how=how;e.dead=0;G.score+=200;if(how==='stomp'){SFX.stomp();}else{SFX.stomp();e.vy=-200;}FX.push({k:'score',x:e.x,y:e.y-8,t:0,s:200});}
 function hitBoss(e,d){if(e.inv>0)return;e.hp-=d;e.inv=.7;SFX.boss();if(e.hp<=0){e.alive=false;e.how='flip';e.vy=-260;G.score+=5000;LV.bossDown=true;setBgm('castle');FX.push({k:'score',x:e.x,y:e.y-10,t:0,s:5000});
   // 橋が 落ちて 道が ひらく……のでは なく、姫の 牢が 開く
-  for(let y=5;y<=8;y++)LV.rows[y][LV.princess[0]-2]='.';}}
+  for(let y=2;y<=6;y++)LV.rows[y][156]='.';SFX.up();}}
 function updEnemies(dt){for(const e of ENEMIES){if(!e.active){if(e.x<cam+SW+24)e.active=true;else continue;}
   if(!e.alive){e.dead+=dt;if(e.how!=='stomp'){e.vy+=900*dt;e.y+=e.vy*dt;}continue;}
   e.inv=Math.max(0,(e.inv||0)-dt);e.timer-=dt;
@@ -322,7 +322,7 @@ function render(t){g.setTransform(1,0,0,1,0,0);
  if(scene==='over'){g.fillStyle='#000';g.fillRect(0,0,SW,SH);text('GAME OVER',SW/2,90,18,'#ff5a4a');return;}
  if(scene==='intro'){g.fillStyle='#000';g.fillRect(0,0,SW,SH);text(`WORLD 1-${G.stage+1}`,SW/2,70,14);text(LV.name,SW/2,90,10,'#ffd040');const s=heroSpr(G.hero,'stand',P.big,P.fire);g.drawImage(s.r,SW/2-30,104);text(`× ${G.lives}`,SW/2+12,120,10);return;}
  drawBG(t);drawTiles(t);drawEnt(t);drawHUD();
- const b=ENEMIES.find(e=>e.t==='boss'&&e.alive&&e.active);if(b){g.fillStyle='#000';g.fillRect(SW/2-52,18,104,7);g.fillStyle='#e03020';g.fillRect(SW/2-51,19,102*b.hp/8,5);text('悪代官 ムラクモ',SW/2,34,8,'#fff');}
+ const b=ENEMIES.find(e=>e.t==='boss'&&e.alive&&e.active);if(b){g.fillStyle='#000';g.fillRect(SW/2-52,18,104,7);g.fillStyle='#e03020';g.fillRect(SW/2-51,19,102*b.hp/12,5);text('悪代官 ムラクモ',SW/2,34,8,'#fff');}
  if(scene==='clear'){text('STAGE CLEAR!',SW/2,70,16,'#ffd040');text(`タイムボーナス ${LV.bonus}`,SW/2,88,9);}
  if(scene==='ending')drawEnding(t);}
 const END_LINES=['チマチョゴリ姫「ありがとう、キムチ兄弟！」','悪い お侍は 逃げていった。','ふしぎな 世界に 平和が もどった……','兄弟と 姫は 元の 世界へ。今夜は キムチチゲで お祝いだ！'];
@@ -357,6 +357,14 @@ const BOT={hold:0,lx:0,st:0,back:0,
   this.st+=dt;if(P.x>this.lx+4||P.x<this.lx-64){this.lx=P.x;this.st=0;}
   if(this.back>0){this.back-=dt;c.x=-1;if(this.back<=0&&P.ground){c.jump=true;this.hold=.45;}return c;}
   if(this.st>1.4){this.st=0;this.back=.3;return c;}
+  // ボス戦：間合いを とって 跳び、頭を 踏む
+  const B=ENEMIES.find(e=>e.t==='boss'&&e.alive&&e.active);
+  if(B){const dx=(B.x+B.w/2)-(P.x+P.w/2),ad=Math.abs(dx),d=Math.sign(dx)||1;c.run=false;P.dir=d;
+   for(const s of SHOTS)if(!s.mine&&Math.abs(s.x-P.x)<50&&Math.sign(s.vx)===-Math.sign(s.x-P.x)&&P.ground){c.jump=true;this.hold=.42;c.jumpHold=true;}
+   if(P.fire&&ad<120)c.fire=true;
+   if(!P.ground){c.x=(P.y+P.h<B.y+6)?d:-d;if(ad>40)c.x=d;return c;}
+   if(ad>64)c.x=d;else if(ad>26){c.x=d;if(B.vy===0){c.jump=true;this.hold=.42;c.jumpHold=true;}}else{c.x=-d;if(ad<20)c.punch=true;}
+   return c;}
   const fx=P.x+P.w,cy=P.y+P.h-2;const tx=Math.floor((fx+2)/16),gy=Math.floor((P.y+P.h+2)/16);
   const want=()=>{if(P.ground){c.jump=true;this.hold=.42;c.jumpHold=true;}};
   // 足もとの 先：穴・溶岩
