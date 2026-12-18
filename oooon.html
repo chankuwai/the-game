@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style id="tg-notouch">*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}img,canvas{-webkit-user-drag:none}</style><script id="tg-notouch-js">(function(){var ok=function(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]')};["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener("dblclick",function(e){if(!ok(e.target))e.preventDefault()},{passive:false});document.addEventListener("contextmenu",function(e){if(!ok(e.target))e.preventDefault()});document.addEventListener("selectstart",function(e){if(!ok(e.target))e.preventDefault()});})();</script>
 <meta name="theme-color" content="#1a0f1e">
-<title>脳内おおおん消去計画</title>
+<title>さらば！おおおん</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,7 @@ html,body{margin:0;height:100%;background:#1a0f1e;color:#fff;overflow:hidden;tou
 <body>
 <div id="app"><div id="scr"><canvas id="cv"></canvas></div><div id="pad"></div></div>
 <script>
-/* ================= 脳内おおおん消去計画 =================
+/* ================= さらば！おおおん =================
    ふとした 瞬間に 思い出してしまう 薄汚い ホームレスの ジジイ「おおおん」。
    脳内の 大切な 思い出に 入りこんで くる おおおんを 消しゴムで ゴシゴシ 消して、記憶を 守りきれ。 */
 const $=id=>document.getElementById(id);
@@ -255,7 +255,7 @@ function drawHud(){g.fillStyle='rgba(10,4,12,.75)';g.fillRect(0,0,SW,19);
 function drawTitle(){drawBrain();g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,SW,SH);
  const bob=Math.sin(TT*2)*2;drawOon(S_OON,78,140+bob,5,((TT*1.2)|0)%3===0?'o':'a');
  if(((TT*1.2)|0)%3===0){g.fillStyle='#fff';g.fillRect(96,46,62,16);txt('おおおん',127,54,'#5a2a10',10);}
- txt('脳内',214,36,'#ffd0e0',12);txt('おおおん',214,60,'#ffb070',24);txt('消去計画',214,86,'#fff',16);
+ txt('さらば！',214,38,'#ffd0e0',16);txt('おおおん',214,66,'#ffb070',26);
  // 消しゴムが おおおんを 消している
  g.save();g.translate(214,116);g.rotate(-.4+Math.sin(TT*10)*.15);g.drawImage(S_ERA.r,-14,-10,28,20);g.restore();
  txt('脳にこびりついた ジジイを 消しされ',214,140,'#e8c8d8',8);
